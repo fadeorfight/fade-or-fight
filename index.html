@@ -17,15 +17,15 @@
 <meta property="og:site_name" content="Fade or Fight" />
 <meta property="og:title" content="Fade or Fight, Pick 'Ems & Dallas Jan 16" />
 <meta property="og:description" content="UFC pick 'ems, fight previews, plays and recaps. Rodriguez vs Garcia, Dallas, Jan 16, 2027. Winner worth 3 points." />
-<meta property="og:url" content="https://wellywhopper27.github.io/fade-or-fight/" />
-<meta property="og:image" content="https://wellywhopper27.github.io/fade-or-fight/og-image.svg" />
+<meta property="og:url" content="https://fadeorfight.github.io/fade-or-fight/" />
+<meta property="og:image" content="https://fadeorfight.github.io/fade-or-fight/og-image.svg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Fade or Fight, Rodriguez vs Garcia, Dallas Jan 16 2027" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Fade or Fight, Pick 'Ems & Dallas Jan 16" />
 <meta name="twitter:description" content="UFC pick 'ems, fight previews, plays and recaps. Rodriguez vs Garcia, Dallas, Jan 16, 2027." />
-<meta name="twitter:image" content="https://wellywhopper27.github.io/fade-or-fight/og-image.svg" />
+<meta name="twitter:image" content="https://fadeorfight.github.io/fade-or-fight/og-image.svg" />
 <title>Fade or Fight, Pick 'Ems & Dallas Jan 16</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4651,7 +4651,7 @@ where not exists (select 1 from public.vip_memberships where lower(email) = 'gor
     Promise.all([client.from('community_entries').select('username'), client.rpc ? client.rpc('username_available', { p_username: username }).then(function(r){ return r; }, function(){ return { data: null, error: true }; }) : Promise.resolve({ data: null, error: true })]).then(function(checks){ var nameRes = checks[0]; var rpcRes = checks[1]; var taken = (!nameRes.error && (nameRes.data || []).some(function(row){ return String(row.username || '').toLowerCase() === wantedName; })) || (!rpcRes.error && rpcRes.data === false);
       if(taken){ btn.disabled = false; setMsg('That username is already taken. Pick another one.', 'err'); return; }
       setMsg('Creating your account…');
-    client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://wellywhopper27.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
+    client.auth.signUp({ email: email, password: password, options: { emailRedirectTo: 'https://fadeorfight.github.io/fade-or-fight/', data: { username: username } } }).then(function(res){
       btn.disabled = false;
       if(res.error){
         if(/already registered|already exists|user already/i.test(res.error.message || '')){ setMsg('An account with that email already exists. Sign in instead, one account per email.', 'err'); return; }
